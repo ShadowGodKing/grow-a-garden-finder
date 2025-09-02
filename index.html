@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grow a Garden Server Finder</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #111; color: #eee; text-align: center; padding: 20px; }
+    h1 { color: #6cf; }
+    input, button { padding: 10px; margin: 5px; border-radius: 6px; border: none; font-size: 16px; }
+    input { width: 200px; }
+    button { background: #28a745; color: white; cursor: pointer; }
+    button:hover { background: #218838; }
+    #result { margin-top: 20px; white-space: pre-wrap; text-align: left; max-width: 500px; margin-left: auto; margin-right: auto; }
+  </style>
+</head>
+<body>
+  <h1>🌱 Grow a Garden Server Finder</h1>
+  <p>Enter a maximum server ID (e.g., 1820) to list servers below it:</p>
+  <input type="number" id="maxId" placeholder="Enter max ID" />
+  <button onclick="findServers()">Find Servers</button>
+  <div id="result"></div>
+
+  <script>
+    function findServers() {
+      const maxId = parseInt(document.getElementById('maxId').value);
+      let resultDiv = document.getElementById('result');
+      if (isNaN(maxId)) {
+        resultDiv.innerText = "❌ Please enter a valid number.";
+        return;
+      }
+      let results = [];
+      for (let i = maxId - 5; i <= maxId; i++) {
+        if (i > 0) results.push("Job ID: " + i);
+      }
+      resultDiv.innerText = results.join("\n");
+    }
+  </script>
+</body>
+</html>
